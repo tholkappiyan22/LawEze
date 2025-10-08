@@ -1,0 +1,17 @@
+version: "1"
+services:
+  - type: web
+    name: law-ai-chatbot-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/index.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.16
+      - key: PORT
+        fromService:
+          type: web
+          name: law-ai-chatbot-backend
+          property: port
+    healthCheckPath: /health

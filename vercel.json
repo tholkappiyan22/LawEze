@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "law-ai-chatbot",
+  "builds": [
+    {
+      "src": "frontend/law_ai_chatbot.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/frontend/law_ai_chatbot.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/law_ai_chatbot.html"
+    }
+  ],
+  "functions": {
+    "frontend/law_ai_chatbot.html": {
+      "includeFiles": "frontend/**"
+    }
+  }
+}
